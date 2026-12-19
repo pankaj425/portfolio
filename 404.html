@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Page not found | Pankaj Maddheshiya</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#070a0f" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css" />
+<style>
+  .nf { min-height: 100vh; display: grid; place-items: center; padding: 40px 24px; position: relative; z-index: 1; }
+  .nf-card { max-width: 560px; text-align: center; padding: 48px 32px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-md); }
+  .nf-code { font-family: var(--font-display); font-size: clamp(4rem, 10vw, 6rem); line-height: 1; letter-spacing: -0.04em; background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nf-card h1 { margin-top: 16px; font-size: 1.6rem; }
+  .nf-card p { margin-top: 12px; color: var(--muted); line-height: 1.75; }
+  .nf-actions { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="page-grid" aria-hidden="true"></div>
+<main class="nf">
+  <div class="nf-card">
+    <p class="eyebrow" style="justify-content:center;">404</p>
+    <div class="nf-code">404</div>
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or may have moved. Head back to the portfolio.</p>
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="/portfolio/">Go to homepage</a>
+      <a class="btn btn-outline" href="mailto:maddheshiyap181@gmail.com">Contact me</a>
+    </div>
+  </div>
+</main>
+<script>
+  (function(){ try { var s = localStorage.getItem('theme'); if (s==='light'||s==='dark') document.documentElement.dataset.theme = s; } catch(e){} })();
+</script>
+</body>
+</html>

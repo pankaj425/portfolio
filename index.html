@@ -1,170 +1,628 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pankaj Maddheshiya | Portfolio</title>
+<title>Pankaj Maddheshiya | Backend & AI-Powered Web Apps</title>
+<meta name="description" content="Pankaj Maddheshiya is a B.Tech CSE student and aspiring software developer building backend-driven, AI-powered web apps with Java, Python, React and FastAPI. Open to internships and entry-level roles." />
+<meta name="author" content="Pankaj Maddheshiya" />
+<meta name="keywords" content="Pankaj Maddheshiya, software developer, backend developer, full-stack, Java, Python, React, FastAPI, AI, portfolio, Galgotias University" />
+<meta name="theme-color" content="#070a0f" id="themeColor" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://pankaj425.github.io/portfolio/" />
 
-<!-- Font and Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pankaj425.github.io/portfolio/" />
+<meta property="og:title" content="Pankaj Maddheshiya | Backend & AI-Powered Web Apps" />
+<meta property="og:description" content="Aspiring software developer building backend-driven, AI-powered web apps. Explore projects, internships and contact details." />
+<meta property="og:image" content="https://pankaj425.github.io/portfolio/assets/og-image.jpg" />
+<meta property="og:image:alt" content="Pankaj Maddheshiya portfolio preview" />
+<meta property="og:site_name" content="Pankaj Maddheshiya Portfolio" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pankaj Maddheshiya | Backend & AI-Powered Web Apps" />
+<meta name="twitter:description" content="Aspiring software developer building backend-driven, AI-powered web apps. Explore projects, internships and contact details." />
+<meta name="twitter:image" content="https://pankaj425.github.io/portfolio/assets/og-image.jpg" />
 
-<!-- CSS -->
-<link rel="stylesheet" href="app.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (error) {}
+  })();
+</script>
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="app.css" />
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+    .theme-toggle, .nav-toggle, .copy-btn, .phone-reveal-btn, .filter-btn { cursor: default; }
+    .scroll-progress { display: none !important; }
+    @media (max-width: 980px) {
+      .site-header { position: static; height: auto; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+      .nav-shell { flex-wrap: wrap; }
+      .primary-nav { position: static; display: block; flex: 1 0 100%; width: 100%; max-height: none; padding: 8px 0 0; border: 0; background: transparent; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+      .nav-list { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+      .nav-list a { padding: 6px 8px; font-size: 0.8rem; }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</noscript>
 </head>
-
 <body>
-<!-- ===== NAVBAR ===== -->
-<nav>
-<div class="container nav-container">
-    <a href="#" class="logo">
-    <h2>Pankaj<span> Maddheshiya</span></h2>
-    </a>
-    <ul class="nav-links">
-    <li><a href="#About">About</a></li>
-    <li><a href="#Services">Services</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#Blog">Blog</a></li>
-    <li><a href="#Contact">Contact</a></li>
-    </ul>
-</div>
-</nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page-grid" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-<!-- ===== HEADER ===== -->
-<header>
-<div class="header-container container">
-    <div class="header-left">
-    <h1>Hello, I'm <span>Pankaj</span></h1>
-    <p class="intro">
-        Proficient in <b>HTML, CSS, JavaScript, and React.js</b> with hands-on experience in both Windows and Linux environments.
-        Passionate about delivering high-quality solutions that drive organizational growth.
-    </p>
-    <h5 class="title">Frontend Developer</h5>
-    <div class="header-actions">
-        <a href="cv.pdf" download class="btn btn-primary"><i class="fa-solid fa-download"></i> Download CV</a>
-        <a href="#About" class="btn">Read More</a>
+<header class="site-header" id="siteHeader">
+  <div class="container nav-shell">
+    <a href="#home" class="brand" aria-label="Pankaj Maddheshiya, home">
+      <span class="brand-mark" aria-hidden="true">PM</span>
+      <span class="brand-text">Pankaj <span>Maddheshiya</span></span>
+    </a>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <a class="btn btn-sm btn-outline nav-resume" href="assets/Pankaj_Maddheshiya_Resume.pdf" download>
+        <i class="fa-solid fa-download" aria-hidden="true"></i>
+        <span>Resume</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    </div>
-    <div class="header-right">
-    <img src="photo.jpg" alt="Pankaj Profile">
-    </div>
-</div>
+  </div>
 </header>
 
-<!-- ===== ABOUT ===== -->
-<section id="About">
-<h1><span>A</span>bout Me</h1>
-<div class="container about-container">
-    <p>
-    I'm a passionate <span>Frontend Developer</span> who loves building modern, responsive, and user-friendly
-    interfaces. Constantly learning new technologies, I aim to stay ahead in <span>web development</span> and
-    deliver visually appealing, performant applications.
-    </p>
-</div>
+<main id="main">
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="status-pill" data-reveal>
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to internships &amp; entry-level roles
+        </p>
 
-<div class="about-grid">
-    <article>
-    <img src="man.png" alt="">
-    <h5>Full Name</h5>
-    <p>Pankaj Maddheshiya</p>
-    </article>
-    <article>
-    <img src="email.png" alt="">
-    <h5>Email</h5>
-    <p><a href="mailto:maddheshiyap181@gmail.com">maddheshiyap181@gmail.com</a></p>
-    </article>
-    <article>
-    <img src="linkedin.png" alt="">
-    <h5>LinkedIn</h5>
-    <p><a href="https://www.linkedin.com/in/pankaj-maddheshiya/" target="_blank">View Profile</a></p>
-    </article>
-    <article>
-    <img src="telephone-call.png" alt="">
-    <h5>Phone</h5>
-    <p>+91 8176037328</p>
-    </article>
-</div>
-</section>
+        <p class="eyebrow hero-eyebrow" data-reveal>Backend &middot; Full-Stack &middot; Applied AI/ML</p>
 
-<!-- ===== SERVICES ===== -->
-<section id="Services">
-<h1><span>W</span>hat I Do</h1>
-<div class="container services-container">
-    <article>
-    <img src="software.png" alt="">
-    <h2>Software Development</h2>
-    <p>Designing, coding, testing, and maintaining applications tailored to client needs, delivering high-quality software solutions.</p>
-    </article>
-    <article>
-    <img src="coding.png" alt="">
-    <h2>Web Development</h2>
-    <p>Creating modern, responsive websites focused on performance, user experience, and clean design using the latest web technologies.</p>
-    </article>
-    <article>
-    <img src="python.png" alt="">
-    <h2>Python Programming</h2>
-    <p>Leveraging Python for web development, automation, and data analysis, integrating powerful backend logic with frontend solutions.</p>
-    </article>
-</div>
-</section>
+        <h1 data-reveal>
+          <span class="hero-name">Pankaj Maddheshiya</span>
+          <span class="hero-headline">I build <span class="gradient-text" id="heroRole">backend-driven, AI-powered web apps.</span></span>
+        </h1>
 
-<!-- ===== SKILLS ===== -->
-<section id="skills">
-<h1><span>M</span>y Skills</h1>
-<div class="container skills-container">
-    <div class="skill"><i class="fa-brands fa-html5"></i> HTML</div>
-    <div class="skill"><i class="fa-brands fa-css3-alt"></i> CSS</div>
-    <div class="skill"><i class="fa-brands fa-js"></i> JavaScript</div>
-    <div class="skill"><i class="fa-solid fa-database"></i> MySQL</div>
-    <div class="skill"><i class="fa-brands fa-python"></i> Python</div>
-    <div class="skill"><i class="fa-solid fa-pen-nib"></i> Web Design</div>
-    <div class="skill"><i class="fa-solid fa-vial"></i> Testing</div>
-    <div class="skill"><i class="fa-solid fa-robot"></i> Prompt Engineering</div>
-</div>
-</section>
+        <p class="hero-intro" data-reveal>
+          B.Tech CSE student at Galgotias University. I turn rough ideas into reliable products, from API and data model to a usable interface.
+        </p>
 
-<!-- ===== BLOG ===== -->
-<section id="Blog">
-<h1><span>B</span>log</h1>
-<p class="blog-intro">Explore insights and trends from the world of front-end development, design, and technology innovation.</p>
-<div class="container blog-container">
-    <article class="card">
-    <img src="web design (1).jpg" alt="">
-    <p>Web design is the art of crafting beautiful and intuitive user experiences using HTML, CSS, and JavaScript — ensuring smooth, responsive interfaces.</p>
-    </article>
-    <article class="card">
-    <img src="web design (2).jpg" alt="">
-    <p>Responsive design ensures accessibility across devices. Frameworks like Bootstrap and principles of UX design make the web more inclusive and engaging.</p>
-    </article>
-</div>
-</section>
+        <div class="hero-actions" data-reveal>
+          <a href="#projects" class="btn btn-primary">
+            View Projects
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="assets/Pankaj_Maddheshiya_Resume.pdf" class="btn btn-outline" download>
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            Download Resume
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            Contact Me
+            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+          </a>
+        </div>
 
-<!-- ===== CONTACT ===== -->
-<section id="Contact">
-<h1><span>Get</span> In Touch</h1>
-<div class="container contact-container">
-    <form>
-    <div class="form-top">
-        <input type="text" placeholder="First Name" required>
-        <input type="text" placeholder="Last Name" required>
-        <input type="email" placeholder="Email" required>
-        <input type="tel" placeholder="Phone Number" required>
+        <div class="hero-socials" data-reveal aria-label="Social links">
+          <a href="https://github.com/pankaj425" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/pankaj-maddheshiya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:maddheshiyap181@gmail.com" aria-label="Send an email">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal>
+        <div class="portrait-card">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img src="assets/profile.jpg" alt="Portrait of Pankaj Maddheshiya" width="800" height="1018" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="portrait-meta">
+            <span class="portrait-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              Available for opportunities
+            </span>
+            <p class="portrait-caption"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Greater Noida, India</p>
+          </div>
+        </div>
+        <div class="hero-float-tags" aria-label="Core technologies">
+          <span class="float-tag"><i class="fa-brands fa-java" aria-hidden="true"></i> Java</span>
+          <span class="float-tag"><i class="fa-brands fa-python" aria-hidden="true"></i> Python</span>
+          <span class="float-tag"><i class="fa-brands fa-react" aria-hidden="true"></i> React</span>
+          <span class="float-tag"><i class="fa-solid fa-bolt" aria-hidden="true"></i> FastAPI</span>
+        </div>
+      </div>
     </div>
-    <div class="form-bottom">
-        <textarea name="message" placeholder="Message" required></textarea>
-        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit</button>
-    </div>
-    </form>
-</div>
-</section>
 
-<footer>
-<p>© 2025 <span>Pankaj Maddheshiya</span> | Designed with ❤️ by pankaj maddheshiya</p>
+    <div class="container">
+      <div class="proof-strip" id="proofStrip" data-reveal aria-label="Key highlights">
+        <!-- Rendered by script.js -->
+        <div class="proof-item"><span class="proof-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span><div><b>SIH 2025</b><span>Phase 2 participant</span></div></div>
+        <div class="proof-item"><span class="proof-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><div><b>2 internships</b><span>AI/ML &amp; Full Stack</span></div></div>
+        <div class="proof-item"><span class="proof-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><b>8.01 / 10</b><span>B.Tech CSE CGPA</span></div></div>
+        <div class="proof-item"><span class="proof-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><div><b>4+ projects</b><span>built &amp; shipped</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">01 &mdash; About</span>
+        <h2>Practical software, <span class="gradient-text">built with care</span></h2>
+        <p class="section-sub">A quick introduction to how I work and what I'm building.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="about-lead" id="aboutLead">I'm a Computer Science and Engineering student at Galgotias University with a strong interest in backend engineering, full-stack development and applied AI.</p>
+          <div id="aboutBody">
+            <p>Through internships with EduSkills and CodeSoft, I've worked on AI/ML fundamentals, responsive web applications and full-stack features. I enjoy taking an idea from a rough data model to a working product: designing the API, shaping the interface, and making sure the result is reliable and easy to use.</p>
+            <p>Recent projects include RecoveryAI, an ML-powered revenue recovery platform, and OrderFlow-AI, a conversational analytics interface for SAP order-to-cash data. I'm looking for an internship or entry-level role where I can contribute to real products and keep learning from experienced engineers.</p>
+          </div>
+
+          <div class="tag-list about-tags" id="aboutTags">
+            <span class="tag">Backend development</span>
+            <span class="tag">Full-stack applications</span>
+            <span class="tag">Applied AI/ML</span>
+            <span class="tag">REST APIs</span>
+          </div>
+
+          <div class="about-actions">
+            <a class="btn btn-primary" href="assets/Pankaj_Maddheshiya_Resume.pdf" download>
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download Resume
+            </a>
+            <a class="btn btn-outline" href="#contact">Let's talk</a>
+          </div>
+        </div>
+
+        <aside class="about-side" data-reveal>
+          <div class="info-panel">
+            <h3>Quick facts</h3>
+            <dl class="fact-list" id="factList">
+              <div class="fact-row"><dt>Degree</dt><dd>B.Tech CSE</dd></div>
+              <div class="fact-row"><dt>University</dt><dd>Galgotias University</dd></div>
+              <div class="fact-row"><dt>CGPA</dt><dd>8.01 / 10</dd></div>
+              <div class="fact-row"><dt>Focus</dt><dd>Backend / Full-stack / Applied ML</dd></div>
+              <div class="fact-row"><dt>Hackathon</dt><dd>Smart India Hackathon 2025</dd></div>
+              <div class="fact-row"><dt>Availability</dt><dd>Internships &amp; entry-level roles</dd></div>
+            </dl>
+          </div>
+
+          <div class="focus-card">
+            <span class="focus-label"><i class="fa-solid fa-hammer" aria-hidden="true"></i> Currently building</span>
+            <h4 id="buildingTitle">RecoveryAI &amp; OrderFlow-AI</h4>
+            <p id="buildingNote">Exploring recovery analytics, conversational interfaces and applied AI.</p>
+            <div class="focus-links" id="buildingLinks">
+              <a href="https://github.com/pankaj425/recovery-ai" target="_blank" rel="noopener noreferrer">RecoveryAI <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://github.com/pankaj425/OrderFlow-AI" target="_blank" rel="noopener noreferrer">OrderFlow-AI <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="focus-card focus-card-subtle">
+            <span class="focus-label"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Currently learning</span>
+            <h4 id="learningTitle">System design &amp; backend depth</h4>
+            <p id="learningNote">Strengthening API design, databases, and production-ready backend patterns. (TODO: update this with your current focus.)</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">02 &mdash; Skills</span>
+        <h2>The tools I use to <span class="gradient-text">ship</span></h2>
+        <p class="section-sub">A practical, honest toolkit built through coursework, internships and projects.</p>
+      </div>
+
+      <div class="core-strip" data-reveal>
+        <span class="core-strip-label">Core stack</span>
+        <div class="core-strip-items" id="coreStack">
+          <span>Java</span><span>Python</span><span>JavaScript</span><span>React</span><span>SQL</span><span>FastAPI</span><span>Node.js</span><span>PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <!-- Rendered by script.js -->
+      </div>
+
+      <p class="section-note" data-reveal>
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        Levels reflect where I am today: <strong>Comfortable</strong> means I can build with it independently; <strong>Learning</strong> means I'm actively building experience.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head section-head-row" data-reveal>
+        <div>
+          <span class="eyebrow">03 &mdash; Projects</span>
+          <h2>Selected <span class="gradient-text">work</span></h2>
+          <p class="section-sub">Real projects with real constraints. Each card covers the problem, solution, my role, and the trade-offs I handled.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="projectFilters" aria-label="Project filters" data-reveal>
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="ai-ml" aria-pressed="false">AI / ML</button>
+        <button type="button" class="filter-btn" data-filter="full-stack" aria-pressed="false">Full-Stack</button>
+        <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Rendered by script.js from SITE_DATA.projects -->
+      </div>
+
+      <p class="section-note" data-reveal>
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        Stars, language and last-updated are pulled live from the GitHub API when available (with a static fallback).
+      </p>
+
+      <div class="more-work" data-reveal>
+        <div class="more-work-head">
+          <div>
+            <span class="eyebrow">More work</span>
+            <h3>Also on GitHub</h3>
+          </div>
+          <a href="https://github.com/pankaj425?tab=repositories" target="_blank" rel="noopener noreferrer" class="link-arrow">
+            All repositories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="more-work-grid" id="moreWorkGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">04 &mdash; Experience</span>
+        <h2>Experience beyond <span class="gradient-text">the classroom</span></h2>
+        <p class="section-sub">Internships that shaped how I approach AI/ML and full-stack development.</p>
+      </div>
+
+      <div class="intern-grid" id="experienceGrid">
+        <!-- Rendered by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION & ACHIEVEMENTS ==================== -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">05 &mdash; Education &amp; Achievements</span>
+        <h2>Academic background &amp; <span class="gradient-text">recognition</span></h2>
+        <p class="section-sub">A consistent record across school and university, plus hands-on learning.</p>
+      </div>
+
+      <div class="education-layout">
+        <div class="timeline" id="educationTimeline">
+          <!-- Rendered by script.js -->
+        </div>
+
+        <div class="achievements-col" id="achievementsWrap">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+
+      <div class="certs-block" id="certifications">
+        <div class="certs-head" data-reveal>
+          <div>
+            <span class="eyebrow">Certifications</span>
+            <h3>Verified learning</h3>
+          </div>
+          <p class="certs-note">Credential links are marked TODO where not yet provided.</p>
+        </div>
+        <div class="cert-grid" id="certGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROFILES ==================== -->
+  <section class="section section-alt" id="profiles">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">06 &mdash; Profiles</span>
+        <h2>Find me <span class="gradient-text">online</span></h2>
+        <p class="section-sub">Code, projects and professional updates in one place.</p>
+      </div>
+
+      <div class="profiles-layout">
+        <aside class="profile-card" data-reveal>
+          <div class="profile-id">
+            <img src="assets/profile.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" />
+            <div>
+              <h3>Pankaj Maddheshiya</h3>
+              <p>Aspiring Software Developer</p>
+            </div>
+          </div>
+
+          <div class="profile-links">
+            <a href="https://github.com/pankaj425" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+              <span><b>GitHub</b><small>@pankaj425</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/pankaj-maddheshiya/" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+              <span><b>LinkedIn</b><small>pankaj-maddheshiya</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:maddheshiyap181@gmail.com">
+              <span class="profile-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+              <span><b>Email</b><small>maddheshiyap181@gmail.com</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/pankaj425/leetcode" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <span><b>LeetCode practice</b><small>Solutions archive on GitHub</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <p class="profile-availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to internships &amp; entry-level roles
+          </p>
+        </aside>
+
+        <div class="github-panel" data-reveal>
+          <div class="github-head">
+            <div>
+              <span class="eyebrow">GitHub activity</span>
+              <h3>Recently updated repositories</h3>
+            </div>
+            <a href="https://github.com/pankaj425" target="_blank" rel="noopener noreferrer" class="link-arrow">
+              View profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <p class="repo-status" id="repoStatus" aria-live="polite">Featured repositories</p>
+          <div class="repo-list" id="githubRepos">
+            <!-- Rendered by script.js with safe text content / escaped output -->
+          </div>
+
+          <div class="github-foot">
+            <span>Live data from the GitHub API; featured repositories are shown if it is unavailable.</span>
+            <a href="https://github.com/pankaj425?tab=repositories" target="_blank" rel="noopener noreferrer">
+              Browse all repositories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">07 &mdash; Contact</span>
+        <h2>Let's build something <span class="gradient-text">useful</span></h2>
+        <p class="section-sub">I'm open to internships, entry-level roles and collaborative projects.</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-copy" data-reveal>
+          <p class="contact-availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for internships &amp; entry-level roles
+          </p>
+          <h3>Have a role or project in mind?</h3>
+          <p>
+            The fastest way to reach me is email. Send a note with what you're working on, and
+            I'll get back to you.
+          </p>
+          <p class="reply-note"><i class="fa-regular fa-clock" aria-hidden="true"></i> I usually reply within 24 hours.</p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <span class="profile-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+              <span class="contact-card-body"><b>Email</b><small id="emailText">maddheshiyap181@gmail.com</small></span>
+              <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy email address" title="Copy email">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <a class="contact-card" href="https://www.linkedin.com/in/pankaj-maddheshiya/" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+              <span class="contact-card-body"><b>LinkedIn</b><small>pankaj-maddheshiya</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square contact-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a class="contact-card" href="https://github.com/pankaj425" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+              <span class="contact-card-body"><b>GitHub</b><small>@pankaj425</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square contact-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a class="contact-card" href="assets/Pankaj_Maddheshiya_Resume.pdf" download>
+              <span class="profile-icon"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></span>
+              <span class="contact-card-body"><b>Resume</b><small>Download PDF</small></span>
+              <i class="fa-solid fa-download contact-arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="phone-reveal" id="phoneReveal">
+            <div class="phone-reveal-row">
+              <span class="profile-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+              <span class="contact-card-body"><b>Phone</b><small id="phoneValue">Number hidden for privacy.</small></span>
+              <button type="button" class="btn btn-sm btn-outline phone-reveal-btn" data-reveal-phone aria-expanded="false" aria-controls="phoneValue">
+                <span>Show number</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <b>Open to opportunities</b>
+              <p>Internships &middot; Entry-level roles &middot; Collaborations</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate data-reveal>
+          <div class="form-head">
+            <h3>Send a message</h3>
+            <p>I'll receive it directly in my inbox. Fields marked * are required.</p>
+          </div>
+
+          <!-- Honeypot (spam protection) -->
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required maxlength="120" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject <span class="optional">(optional)</span></label>
+            <input type="text" id="subject" name="subject" placeholder="Internship, project or collaboration" maxlength="120" />
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <span class="char-count" id="messageCount">0 / 2000</span>
+            </div>
+            <textarea id="message" name="message" rows="6" placeholder="Tell me a little about the opportunity..." required minlength="10" maxlength="2000"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+            <span>Send Message</span>
+          </button>
+
+          <p class="form-note">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Sent securely via Web3Forms. No account needed. I usually reply within 24 hours.
+          </p>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a href="#home" class="brand" aria-label="Pankaj Maddheshiya, back to top">
+        <span class="brand-mark" aria-hidden="true">PM</span>
+        <span class="brand-text">Pankaj <span>Maddheshiya</span></span>
+      </a>
+      <p>Aspiring software developer building backend-driven, AI-powered web apps.</p>
+      <p class="footer-availability"><span class="status-dot" aria-hidden="true"></span> Open to internships &amp; entry-level roles</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="footer-socials">
+      <a href="https://github.com/pankaj425" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/pankaj-maddheshiya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+      </a>
+      <a href="mailto:maddheshiyap181@gmail.com" aria-label="Email">
+        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; <span id="year">2026</span> Pankaj Maddheshiya. All rights reserved.</p>
+    <p>Built with HTML, CSS &amp; JavaScript.</p>
+  </div>
 </footer>
+
+<a href="#home" class="to-top" id="toTop" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Pankaj Maddheshiya",
+  "jobTitle": "Aspiring Software Developer",
+  "description": "B.Tech CSE student building backend-driven, AI-powered web apps. Open to internships and entry-level roles.",
+  "email": "mailto:maddheshiyap181@gmail.com",
+  "url": "https://pankaj425.github.io/portfolio/",
+  "image": "https://pankaj425.github.io/portfolio/assets/profile.jpg",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Galgotias University"
+  },
+  "knowsAbout": ["Java", "Python", "JavaScript", "React", "SQL", "FastAPI", "Node.js", "PostgreSQL", "Backend Development", "Full-Stack Development", "Applied AI/ML"],
+  "sameAs": [
+    "https://github.com/pankaj425",
+    "https://www.linkedin.com/in/pankaj-maddheshiya/"
+  ]
+}
+</script>
 
 <script src="script.js"></script>
 </body>
-
 </html>
-
