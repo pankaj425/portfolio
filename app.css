@@ -587,7 +587,7 @@ html[data-theme="light"] .project-diagram { background: rgba(15,23,42,0.02); }
 .profile-links a:hover { border-color: rgba(94,234,212,0.22); transform: translateY(-1px); }
 .profile-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); flex: 0 0 38px; }
 .profile-links a span b, .contact-card b { display: block; font-size: 0.84rem; color: var(--text); }
-.profile-links a span small, .contact-card small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; word-break: break-word; }
+.profile-links a span small, .contact-card small, .phone-reveal-row small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; word-break: break-word; }
 .profile-links a > i:last-child { margin-left: auto; color: var(--muted-2); font-size: 0.75rem; }
 .profile-availability { margin-top: 20px; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--text-soft); }
 .github-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -655,7 +655,7 @@ a.contact-card:hover { transform: translateY(-2px); border-color: rgba(94,234,21
 .form-head { margin-bottom: 22px; }
 .form-head h3 { font-size: 1.2rem; }
 .form-head p { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
-.hp-field { position: absolute !important; left: -9999px !important; opacity: 0 !important; pointer-events: none !important; }
+.hp-field { position: absolute !important; left: -9999px !important; top: 0 !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { margin-bottom: 16px; position: relative; }
 .field label { display: inline-block; margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; color: var(--text-soft); }

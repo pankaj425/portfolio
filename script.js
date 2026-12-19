@@ -814,8 +814,17 @@ const SITE_DATA = {
   const contactForm = $("#contactForm");
   const formStatus = $("#formStatus");
   const submitBtn = $("#submitBtn");
-  const formStartedAt = Date.now();
   const RATE_LIMIT_MS = 30000;
+  const STALE_RATE_KEYS = ["pm_last_submit", "portfolio_last_submit", "last_submit"];
+
+  // Clear stale rate-limit values left by earlier versions of the form.
+  try {
+    [sessionStorage, localStorage].forEach((store) => {
+      STALE_RATE_KEYS.forEach((key) => { try { store.removeItem(key); } catch (err) {} });
+    });
+  } catch (err) {
+    /* storage unavailable; continue */
+  }
 
   function setStatus(type, msg, showFallback) {
     if (!formStatus) return;
@@ -878,6 +887,9 @@ const SITE_DATA = {
   }
 
   if (contactForm) {
+    // Measured when the form first renders (script runs at end of <body>).
+    const formRenderedAt = Date.now();
+
     // character counter
     const msgEl = $("#message");
     const counter = $("#messageCount");
@@ -895,6 +907,7 @@ const SITE_DATA = {
       e.preventDefault();
       clearStatus();
       if (!validate()) {
+        console.warn("form validation failed (required fields / email / message length)");
         setStatus("error", "Please fix the highlighted fields and try again.", true);
         const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
         if (firstInvalid) firstInvalid.focus();
@@ -902,23 +915,29 @@ const SITE_DATA = {
       }
 
       // Honeypot: stop without ever reporting success.
-      const botcheck = contactForm.querySelector('input[name="botcheck"]');
-      if (botcheck && botcheck.value) {
+      const honeypot = contactForm.querySelector('input[name="company_website"]');
+      const honeypotValue = honeypot ? String(honeypot.value || "").trim() : "";
+      if (honeypotValue) {
+        console.warn("honeypot filled (value: " + honeypotValue + ")");
         setStatus("error", "Please wait a few seconds and try again.", true);
         return;
       }
 
-      // Minimum time on page.
-      if (Date.now() - formStartedAt < 3000) {
-        setStatus("error", "Please wait a few seconds and try again.", true);
+      // Minimum time from when the form first rendered (2 seconds).
+      const elapsedMs = Date.now() - formRenderedAt;
+      if (elapsedMs < 2000) {
+        console.warn("too fast (" + (elapsedMs / 1000).toFixed(1) + "s since page load)");
+        setStatus("error", "Please wait 2 seconds before sending your message.", true);
         return;
       }
 
-      // Client-side rate limit.
+      // Client-side rate limit — only a previous SUCCESS writes pm_last_submit.
       try {
         const last = Number(sessionStorage.getItem("pm_last_submit") || "0");
-        if (Date.now() - last < RATE_LIMIT_MS) {
-          const wait = Math.ceil((RATE_LIMIT_MS - (Date.now() - last)) / 1000);
+        const remainingMs = RATE_LIMIT_MS - (Date.now() - last);
+        if (last > 0 && remainingMs > 0) {
+          const wait = Math.ceil(remainingMs / 1000);
+          console.warn("rate limited (" + wait + " s left)");
           setStatus("error", "Please wait " + wait + " seconds before sending another message.", true);
           return;
         }
