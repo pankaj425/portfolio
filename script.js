@@ -822,7 +822,7 @@ const SITE_DATA = {
     formStatus.className = "form-status " + (type || "");
     formStatus.innerHTML = msg || "";
     if (showFallback) {
-      formStatus.innerHTML += '<div class="form-fallback">Or email me directly at <a href="mailto:' + esc(OWNER.email) + '">' + esc(OWNER.email) + '</a> '
+      formStatus.innerHTML += '<div class="form-fallback">Or email me directly at <strong>' + esc(OWNER.email) + '</strong> '
         + '<button type="button" class="inline-copy" id="fallbackCopy">Copy email</button></div>';
       const fb = $("#fallbackCopy");
       if (fb) fb.addEventListener("click", () => copyText(OWNER.email));
@@ -895,28 +895,26 @@ const SITE_DATA = {
       e.preventDefault();
       clearStatus();
       if (!validate()) {
-        setStatus("error", "Please fix the highlighted fields and try again.");
+        setStatus("error", "Please fix the highlighted fields and try again.", true);
         const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
 
-      // honeypot
+      // Honeypot: stop without ever reporting success.
       const botcheck = contactForm.querySelector('input[name="botcheck"]');
       if (botcheck && botcheck.value) {
-        // silently pretend success
-        contactForm.reset();
-        setStatus("success", "Thanks! Your message has been sent.");
+        setStatus("error", "Please wait a few seconds and try again.", true);
         return;
       }
 
-      // time-on-page check (3 seconds)
+      // Minimum time on page.
       if (Date.now() - formStartedAt < 3000) {
-        setStatus("error", "Please take a moment to complete the form, then try again.", true);
+        setStatus("error", "Please wait a few seconds and try again.", true);
         return;
       }
 
-      // rate limit
+      // Client-side rate limit.
       try {
         const last = Number(sessionStorage.getItem("pm_last_submit") || "0");
         if (Date.now() - last < RATE_LIMIT_MS) {
@@ -924,16 +922,13 @@ const SITE_DATA = {
           setStatus("error", "Please wait " + wait + " seconds before sending another message.", true);
           return;
         }
-      } catch (err) {}
-
-      if (!FORM_ACCESS_KEY || FORM_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE") {
-        setStatus("error", "The contact form isn't configured yet (missing Web3Forms access key).", true);
-        return;
+      } catch (err) {
+        /* storage may be unavailable; continue without rate limiting */
       }
 
       const name = $("#name").value.trim();
       const email = $("#email").value.trim();
-      const subject = ($("#subject").value.trim() || ("Portfolio contact: " + name));
+      const visitorSubject = $("#subject") ? $("#subject").value.trim() : "";
       const message = $("#message").value.trim();
 
       const payload = {
@@ -942,12 +937,10 @@ const SITE_DATA = {
         email: email,
         subject: "Portfolio contact: " + name,
         message: message,
-        from_name: "Portfolio Contact Form",
         replyto: email,
         botcheck: ""
       };
-      // include user subject as a field too
-      if ($("#subject").value.trim()) payload.user_subject = $("#subject").value.trim();
+      if (visitorSubject) payload.user_subject = visitorSubject;
 
       if (submitBtn) { submitBtn.disabled = true; submitBtn.classList.add("is-loading"); }
       setStatus("loading", '<span class="spinner" aria-hidden="true"></span> Sending your message...');
@@ -958,18 +951,29 @@ const SITE_DATA = {
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data && data.success) {
+
+        const responseBody = await res.text();
+        let data = {};
+        try { data = JSON.parse(responseBody); } catch (err) { data = {}; }
+
+        if (res.ok && data.success === true) {
           contactForm.reset();
           const counter = $("#messageCount");
           if (counter) counter.textContent = "0 / 2000";
           try { sessionStorage.setItem("pm_last_submit", String(Date.now())); } catch (err) {}
           setStatus("success", "Thank you, " + esc(name.split(/\s+/)[0]) + "! Your message was sent. I'll get back to you soon.");
         } else {
-          const msg = (data && data.message) ? esc(data.message) : "Something went wrong while sending your message.";
-          setStatus("error", msg + " Please try again.", true);
+          console.error("Web3Forms submission failed", {
+            status: res.status,
+            statusText: res.statusText,
+            ok: res.ok,
+            body: responseBody
+          });
+          const apiMessage = (data && data.message) ? esc(data.message) : "";
+          setStatus("error", (apiMessage ? apiMessage + " " : "") + "Please try again.", true);
         }
       } catch (err) {
+        console.error("Web3Forms submission error", err);
         setStatus("error", "Couldn't send the message (network issue). Please try again.", true);
       } finally {
         if (submitBtn) { submitBtn.disabled = false; submitBtn.classList.remove("is-loading"); }
