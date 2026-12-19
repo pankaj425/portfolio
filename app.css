@@ -493,6 +493,7 @@ html[data-theme="light"] .project-diagram { background: rgba(15,23,42,0.02); }
 .project-stack { margin-top: auto; padding-top: 4px; }
 .repo-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-top: 4px; }
 .meta-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--muted); }
+.meta-pill.is-empty { display: none; }
 .meta-pill i { color: var(--muted-2); font-size: 0.7rem; }
 .project-links { display: flex; flex-wrap: wrap; gap: 10px 16px; padding-top: 14px; border-top: 1px solid var(--border); margin-top: 4px; }
 .project-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--text-soft); transition: color 0.2s ease; }

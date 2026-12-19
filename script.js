@@ -607,7 +607,8 @@ const SITE_DATA = {
     projectsGrid.innerHTML = items.map(projectCard).join("");
     // reveal newly rendered cards
     projectsGrid.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
-    hydrateRepoMeta();
+    // Defer so shared GitHub helpers are initialized before first use.
+    Promise.resolve().then(hydrateRepoMeta);
   }
 
   // filter bar
@@ -687,73 +688,137 @@ const SITE_DATA = {
     )).join("");
   }
 
-  /* ---------- GitHub repo metadata (stars/language/updated) ---------- */
-  const GH_CACHE_KEY = "pm_repo_meta_v1";
-  const GH_CACHE_TTL = 1000 * 60 * 30; // 30 min
+  /* ---------- GitHub repos: one shared list request, cached for 1 hour ---------- */
+  const GH_CACHE_KEY = "pm_repo_meta_v3";
+  const GH_CACHE_TTL = 1000 * 60 * 60; // 1 hour
+  const GH_FEATURED_NAMES = ["recovery-ai", "OrderFlow-AI", "realtimeChatApp", "LocalAIAgentWithRAG"];
+  const GH_STATIC_REPOS = [
+    { name: "recovery-ai", language: "Python", description: "AI-powered revenue recovery platform that identifies high-value recovery opportunities.", html_url: "https://github.com/pankaj425/recovery-ai", meta: "Featured project" },
+    { name: "OrderFlow-AI", language: "Python", description: "Order-to-cash analytics with a conversational interface and 3D document graph.", html_url: "https://github.com/pankaj425/OrderFlow-AI", meta: "Featured project" },
+    { name: "realtimeChatApp", language: "JavaScript", description: "Full-stack real-time chat application built with the MERN stack and Socket.IO.", html_url: "https://github.com/pankaj425/realtimeChatApp", meta: "Featured project" },
+    { name: "LocalAIAgentWithRAG", language: "Python", description: "A local retrieval-augmented question-answering agent for private documents.", html_url: "https://github.com/pankaj425/LocalAIAgentWithRAG", meta: "Featured project" }
+  ];
+  let ghRepoRequest = null;
 
-  function readCache() {
-    try { const raw = sessionStorage.getItem(GH_CACHE_KEY); if (!raw) return null; const p = JSON.parse(raw); if (!p || Date.now() - p.ts > GH_CACHE_TTL) return null; return p.data || null; } catch (e) { return null; }
+  function readRepoCache(ignoreExpiry) {
+    try {
+      const raw = localStorage.getItem(GH_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.data) || !parsed.data.length) return null;
+      if (!ignoreExpiry && Date.now() - parsed.ts > GH_CACHE_TTL) return null;
+      return parsed.data;
+    } catch (e) { return null; }
   }
-  function writeCache(data) {
-    try { sessionStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) {}
+
+  function writeRepoCache(data) {
+    try { localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) {}
   }
+
+  function pickFeaturedRepos(list) {
+    if (!Array.isArray(list)) return [];
+    const byName = {};
+    list.forEach((r) => { if (r && r.name) byName[r.name] = r; });
+    const picked = GH_FEATURED_NAMES.map((n) => byName[n]).filter(Boolean);
+    return picked.length ? picked : list.filter((r) => r && !r.fork && r.name !== "portfolio").slice(0, 4);
+  }
+
+  async function requestRepoList() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
+    try {
+      const res = await fetch("https://api.github.com/users/" + encodeURIComponent(OWNER.githubUser) + "/repos?per_page=100&sort=updated", {
+        headers: { Accept: "application/vnd.github+json" }, signal: controller.signal
+      });
+      if (!res.ok) throw new Error("GitHub HTTP " + res.status);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error("Unexpected GitHub response");
+      writeRepoCache(data);
+      return data;
+    } catch (e) {
+      // 403/429/offline all land here: one quiet info line, no console errors.
+      console.info("GitHub repos unavailable (" + (e && e.message ? e.message : "unknown") + "); using cached or static data.");
+      return null;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function getRepoList() {
+    const cached = readRepoCache(false);
+    if (cached) return { repos: cached, source: "cache" };
+    if (!ghRepoRequest) {
+      ghRepoRequest = requestRepoList().then(
+        (data) => { ghRepoRequest = null; return data; },
+        () => { ghRepoRequest = null; return null; }
+      );
+    }
+    const fresh = await ghRepoRequest;
+    if (fresh && fresh.length) return { repos: fresh, source: "live" };
+    const stale = readRepoCache(true);
+    if (stale) return { repos: stale, source: "cache" };
+    return { repos: null, source: "static" };
+  }
+
   function fmtDate(v) {
     try { return new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(new Date(v)); } catch (e) { return "Recently"; }
   }
 
   async function fetchRepoMeta() {
-    const cached = readCache();
-    if (cached) return cached;
-    const names = SITE_DATA.projects.map((p) => p.repo).filter(Boolean);
-    const results = {};
-    // fetch per-repo (small number) to be robust; use Promise.allSettled
-    const fetches = names.map(async (name) => {
-      const res = await fetch("https://api.github.com/repos/" + encodeURIComponent(OWNER.githubUser) + "/" + encodeURIComponent(name), {
-        headers: { Accept: "application/vnd.github+json" }
-      });
-      if (!res.ok) throw new Error("gh " + res.status);
-      const d = await res.json();
-      results[name] = { stars: d.stargazers_count || 0, language: d.language || "Code", updated: d.pushed_at || d.updated_at || null };
+    const { repos, source } = await getRepoList();
+    if (!repos) return null;
+    const meta = {};
+    repos.forEach((r) => {
+      if (!r || !r.name) return;
+      meta[r.name] = {
+        stars: r.stargazers_count || 0,
+        language: r.language || "Code",
+        updated: r.pushed_at || r.updated_at || null
+      };
     });
-    const settled = await Promise.allSettled(fetches);
-    const ok = settled.some((s) => s.status === "fulfilled");
-    if (ok) writeCache(results);
-    return results;
+    if (!Object.keys(meta).length) return null;
+    console.info("GitHub repo metadata source: " + source);
+    return meta;
   }
 
   async function hydrateRepoMeta() {
     const nodes = $$("[data-repo]");
     if (!nodes.length) return;
+    let meta = null;
     try {
-      const meta = await fetchRepoMeta();
-      nodes.forEach((node) => {
-        const name = node.getAttribute("data-repo");
-        const m = meta && meta[name];
-        const stars = node.querySelector("[data-stars]");
-        const lang = node.querySelector("[data-lang]");
-        const updated = node.querySelector("[data-updated]");
-        if (m) {
-          if (stars) stars.textContent = String(m.stars);
-          if (lang) lang.textContent = m.language;
-          if (updated) updated.textContent = "Updated " + fmtDate(m.updated);
-        } else {
-          // static fallback
-          const p = SITE_DATA.projects.find((x) => x.repo === name);
-          if (lang) lang.textContent = (p && p.stack && p.stack[0]) || "Code";
-          if (updated) updated.textContent = "GitHub data unavailable";
-          if (stars) stars.textContent = "—";
-        }
-      });
+      meta = await fetchRepoMeta();
     } catch (e) {
-      nodes.forEach((node) => {
-        const name = node.getAttribute("data-repo");
-        const p = SITE_DATA.projects.find((x) => x.repo === name);
-        const lang = node.querySelector("[data-lang]");
-        const updated = node.querySelector("[data-updated]");
-        if (lang) lang.textContent = (p && p.stack && p.stack[0]) || "Code";
-        if (updated) updated.textContent = "GitHub data unavailable";
-      });
+      console.info("GitHub repo metadata unavailable; using static data.");
     }
+    nodes.forEach((node) => {
+      const name = node.getAttribute("data-repo");
+      const m = meta && meta[name];
+      const stars = node.querySelector("[data-stars]");
+      const lang = node.querySelector("[data-lang]");
+      const updated = node.querySelector("[data-updated]");
+      const project = SITE_DATA.projects.find((x) => x.repo === name);
+      // Language always has a safe static fallback.
+      if (lang) lang.textContent = (m && m.language) || (project && project.stack && project.stack[0]) || "Code";
+      // Show stars / "Updated ..." only when real data is available.
+      if (stars) {
+        if (m) {
+          stars.textContent = String(m.stars);
+          if (stars.parentElement) stars.parentElement.classList.remove("is-empty");
+        } else {
+          stars.textContent = "";
+          if (stars.parentElement) stars.parentElement.classList.add("is-empty");
+        }
+      }
+      if (updated) {
+        if (m && m.updated) {
+          updated.textContent = "Updated " + fmtDate(m.updated);
+          if (updated.parentElement) updated.parentElement.classList.remove("is-empty");
+        } else {
+          updated.textContent = "";
+          if (updated.parentElement) updated.parentElement.classList.add("is-empty");
+        }
+      }
+    });
   }
 
   /* ---------- featured repos list (profiles) ---------- */
@@ -767,7 +832,8 @@ const SITE_DATA = {
       const lang = repo.language || "Code";
       const color = languageColors[lang] || "#94a3b8";
       const desc = repo.description ? esc(repo.description) : "No description provided.";
-      const meta = mode === "live" ? "Updated " + fmtDate(repo.updated_at) : (repo.meta || "Featured project");
+      const hasDates = mode !== "fallback" && !!repo.updated_at;
+      const meta = hasDates ? "Updated " + fmtDate(repo.updated_at) : (repo.meta || "Featured project");
       const safeUrl = esc(repo.html_url || repo.url || "#");
       return '<a class="repo-item" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">'
         + '<span class="repo-top"><span class="repo-name">' + esc(repo.name) + '</span>'
@@ -779,34 +845,19 @@ const SITE_DATA = {
 
   async function loadRepos() {
     if (!repoList || !repoStatus) return;
-    // static fallback first
-    const fallback = [
-      { name: "recovery-ai", language: "Python", description: "AI-powered revenue recovery platform that identifies high-value recovery opportunities.", html_url: "https://github.com/pankaj425/recovery-ai", meta: "Featured project" },
-      { name: "OrderFlow-AI", language: "Python", description: "Order-to-cash analytics with a conversational interface and 3D document graph.", html_url: "https://github.com/pankaj425/OrderFlow-AI", meta: "Featured project" },
-      { name: "realtimeChatApp", language: "JavaScript", description: "Full-stack real-time chat application built with the MERN stack and Socket.IO.", html_url: "https://github.com/pankaj425/realtimeChatApp", meta: "Featured project" },
-      { name: "LocalAIAgentWithRAG", language: "Python", description: "A local retrieval-augmented question-answering agent for private documents.", html_url: "https://github.com/pankaj425/LocalAIAgentWithRAG", meta: "Featured project" }
-    ];
-    renderRepoItems(fallback, "fallback");
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 9000);
-    try {
-      const res = await fetch("https://api.github.com/users/" + encodeURIComponent(OWNER.githubUser) + "/repos?per_page=100&sort=updated", {
-        headers: { Accept: "application/vnd.github+json" }, signal: controller.signal
-      });
-      if (!res.ok) throw new Error("GitHub request failed");
-      const data = await res.json();
-      if (!Array.isArray(data)) throw new Error("Unexpected response");
-      const repos = data.filter((r) => !r.fork && r.name !== "portfolio").slice(0, 4);
-      if (!repos.length) throw new Error("No repos");
-      renderRepoItems(repos, "live");
-      repoStatus.textContent = "Live from GitHub";
-      repoStatus.className = "repo-status is-live";
-    } catch (e) {
+    // Static fallback is visible immediately.
+    renderRepoItems(GH_STATIC_REPOS, "fallback");
+    const { repos, source } = await getRepoList();
+    if (!repos) {
       repoStatus.textContent = "Showing featured repositories (GitHub API unavailable)";
       repoStatus.className = "repo-status is-fallback";
-    } finally {
-      clearTimeout(timeout);
+      return;
     }
+    const featured = pickFeaturedRepos(repos);
+    if (!featured.length) return;
+    renderRepoItems(featured, source === "static" ? "fallback" : "live");
+    repoStatus.textContent = source === "live" ? "Live from GitHub" : "Cached GitHub data";
+    repoStatus.className = "repo-status" + (source === "live" ? " is-live" : "");
   }
   loadRepos();
 
