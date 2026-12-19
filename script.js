@@ -890,6 +890,13 @@ const SITE_DATA = {
     // Measured when the form first renders (script runs at end of <body>).
     const formRenderedAt = Date.now();
 
+    // Browsers do not autofill readonly fields. Remove readonly only if the
+    // field is actually focused (a bot typing into the trap).
+    const spamTrap = contactForm.querySelector('input[name="hp_field_x7"]');
+    if (spamTrap) {
+      spamTrap.addEventListener("focus", () => spamTrap.removeAttribute("readonly"), { once: true });
+    }
+
     // character counter
     const msgEl = $("#message");
     const counter = $("#messageCount");
@@ -906,6 +913,12 @@ const SITE_DATA = {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearStatus();
+
+      const name = $("#name").value.trim();
+      const email = $("#email").value.trim();
+      const visitorSubject = $("#subject") ? $("#subject").value.trim() : "";
+      const message = $("#message").value.trim();
+
       if (!validate()) {
         console.warn("form validation failed (required fields / email / message length)");
         setStatus("error", "Please fix the highlighted fields and try again.", true);
@@ -914,11 +927,20 @@ const SITE_DATA = {
         return;
       }
 
-      // Honeypot: stop without ever reporting success.
-      const honeypot = contactForm.querySelector('input[name="company_website"]');
-      const honeypotValue = honeypot ? String(honeypot.value || "").trim() : "";
-      if (honeypotValue) {
-        console.warn("honeypot filled (value: " + honeypotValue + ")");
+      // Spam trap: only block if the value is non-empty AND is not an
+      // autofill copy of one of the visitor's own fields.
+      const trapValue = spamTrap ? String(spamTrap.value || "").trim() : "";
+      const trapLower = trapValue.toLowerCase();
+      const autofillCopy = !!trapValue && (
+        trapLower === email.toLowerCase() ||
+        trapLower === name.toLowerCase() ||
+        (!!visitorSubject && trapLower === visitorSubject.toLowerCase())
+      );
+      if (autofillCopy) {
+        console.warn("spam trap filled by autofill copy (value: " + trapValue + ") — ignored");
+        spamTrap.value = "";
+      } else if (trapValue) {
+        console.warn("spam trap filled with a unique value (value: " + trapValue + ")");
         setStatus("error", "Please wait a few seconds and try again.", true);
         return;
       }
@@ -944,11 +966,6 @@ const SITE_DATA = {
       } catch (err) {
         /* storage may be unavailable; continue without rate limiting */
       }
-
-      const name = $("#name").value.trim();
-      const email = $("#email").value.trim();
-      const visitorSubject = $("#subject") ? $("#subject").value.trim() : "";
-      const message = $("#message").value.trim();
 
       const payload = {
         access_key: FORM_ACCESS_KEY,
@@ -977,6 +994,7 @@ const SITE_DATA = {
 
         if (res.ok && data.success === true) {
           contactForm.reset();
+          if (spamTrap) spamTrap.setAttribute("readonly", "");
           const counter = $("#messageCount");
           if (counter) counter.textContent = "0 / 2000";
           try { sessionStorage.setItem("pm_last_submit", String(Date.now())); } catch (err) {}

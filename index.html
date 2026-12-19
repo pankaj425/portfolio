@@ -514,8 +514,8 @@
             <p>I'll receive it directly in my inbox. Fields marked * are required.</p>
           </div>
 
-          <!-- Honeypot (spam protection) — non-obvious name so autofill ignores it -->
-          <input type="text" name="company_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" value="" />
+          <!-- Spam trap: readonly until a script focus handler enables typing -->
+          <input type="text" name="hp_field_x7" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" readonly value="" />
 
           <div class="form-grid">
             <div class="field">
@@ -623,6 +623,6 @@
 }
 </script>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
